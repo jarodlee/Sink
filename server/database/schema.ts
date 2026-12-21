@@ -91,3 +91,15 @@ export const linkMigrationRuns = sqliteTable(
     ),
   ],
 )
+
+// IDs are either single-use request UUIDs or temporary limits. Never store destinations or secrets here.
+export const apiEvents = sqliteTable(
+  'api_events',
+  {
+    id: text().primaryKey(),
+    kind: text().notNull(),
+    at: integer().notNull(),
+    status: integer().notNull(),
+  },
+  (table) => [index('api_events_at_idx').on(table.at)],
+)

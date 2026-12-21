@@ -11,6 +11,7 @@
       }
     },
     "header": {
+      "api_warning": "Đã giới hạn API do quá nhiều yêu cầu hoặc lỗi xác thực",
       "select_language": "Chọn ngôn ngữ",
       "toggle_menu_aria_label": "Mở hoặc đóng menu"
     },

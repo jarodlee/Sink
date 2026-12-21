@@ -11,6 +11,7 @@
       }
     },
     "header": {
+      "api_warning": "偵測到頻繁呼叫或驗證失敗，已限制 API 請求",
       "select_language": "選擇語言",
       "toggle_menu_aria_label": "切換選單"
     },

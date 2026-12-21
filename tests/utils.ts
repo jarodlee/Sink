@@ -14,6 +14,20 @@ import {
 
 export const db = drizzle(env.DB)
 
+// A test case represents one API client in the shared Worker.
+function send(request: Request) {
+  if (
+    new URL(request.url).pathname.startsWith('/api/') &&
+    !request.headers.has('CF-Connecting-IP')
+  ) {
+    request.headers.set(
+      'CF-Connecting-IP',
+      encodeURIComponent(expect.getState().currentTestName || 'test'),
+    )
+  }
+  return getWorker().fetch(request)
+}
+
 interface TestWorkerEntrypoint {
   fetch: (request: Request) => Promise<Response>
   scheduled?: (
@@ -57,11 +71,11 @@ export function fetchWithAuth(path: string, options?: RequestInit): Promise<Resp
       Authorization: `Bearer ${token}`,
     },
   })
-  return getWorker().fetch(request)
+  return send(request)
 }
 
 export function fetch(path: string, options?: RequestInit): Promise<Response> {
-  return getWorker().fetch(new Request(`http://localhost${path}`, options))
+  return send(new Request(`http://localhost${path}`, options))
 }
 
 export function postJson(path: string, body: unknown, withAuth = true): Promise<Response> {

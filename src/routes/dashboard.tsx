@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet, redirect, useLocation } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { toast } from 'sonner'
 
 import { DashboardHeaderActionsProvider } from '@/components/dashboard/DashboardHeaderActions'
 import { PageBreadcrumb } from '@/components/dashboard/PageBreadcrumb'
@@ -41,6 +42,38 @@ export const Route = createFileRoute('/dashboard')({
 function DashboardLayout() {
   const { t } = useTranslation()
   const { pathname, searchStr } = useLocation()
+  const admin = useAuthStore((state) => state.isAdmin)
+  const active = admin && pathname !== '/dashboard/login'
+  useEffect(() => {
+    if (!active) return
+    let cancelled = false
+    async function check() {
+      if (document.hidden) return
+      try {
+        const { lastLimit } = await apiFetch<{ lastLimit: number | null }>('/api/security/events', {
+          retry: 0,
+          skipAuthRedirect: true,
+        })
+        if (cancelled || !lastLimit || lastLimit * 1000 < Date.now() - 86400000) return
+        const key = 'alink-notice'
+        if (Number(sessionStorage.getItem(key)) >= lastLimit) return
+        sessionStorage.setItem(key, String(lastLimit))
+        toast.warning(t('layouts.header.api_warning'), {
+          id: key,
+          duration: 12000,
+          description: new Date(lastLimit * 1000).toLocaleString(),
+        })
+      } catch {
+        /* The notification must not block dashboard navigation. */
+      }
+    }
+    void check()
+    const interval = window.setInterval(() => void check(), 300000)
+    return () => {
+      cancelled = true
+      window.clearInterval(interval)
+    }
+  }, [active, t])
   const { pageTitle } = useDashboardRoute()
   const scrollRef = useRef<HTMLDivElement | null>(null)
   const [headerActionsEl, setHeaderActionsEl] = useState<HTMLDivElement | null>(null)

@@ -11,6 +11,7 @@
       }
     },
     "header": {
+      "api_warning": "Permintaan API dibatasi setelah terlalu banyak akses atau kegagalan autentikasi",
       "select_language": "Pilih Bahasa",
       "toggle_menu_aria_label": "Buka atau tutup menu"
     },

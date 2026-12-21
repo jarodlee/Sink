@@ -4,6 +4,8 @@ import { defineMiddleware } from 'nitro'
 import { createError, getHeader, getRequestURL, setResponseHeader } from 'nitro/h3'
 
 import { getRuntimeConfig } from '../config/runtime'
+import { authFailure, guardApi } from '../utils/api-guard'
+import { authenticateCindy } from '../utils/cindy-auth'
 import {
   isCloudflareAccessRequestAllowed,
   mapCloudflareAccessIdentity,
@@ -17,11 +19,16 @@ export default defineMiddleware(async (event) => {
   const pathname = event.url.pathname
   if (!pathname.startsWith('/api/')) return
 
+  const plugin = pathname === '/api/cindy' && event.req.method === 'POST'
+  const token = getHeader(event, 'Authorization')?.replace(/^Bearer\s+/, '')
+  const credential = !!token && token !== 'Bearer'
+  await guardApi(event, plugin || credential)
+  if (plugin) return authenticateCindy(event)
+
   // Public read-only runtime configuration endpoint for the SPA frontend.
   if ((event.req.method === 'GET' || event.req.method === 'HEAD') && pathname === '/api/config')
     return
 
-  const token = getHeader(event, 'Authorization')?.replace(/^Bearer\s+/, '')
   if (await verifySiteToken(token, getRuntimeConfig(event).siteToken)) {
     event.context.authMethod = 'site-token'
     event.context.userID = 'root'
@@ -51,6 +58,7 @@ export default defineMiddleware(async (event) => {
     })
   }
 
+  if (credential) await authFailure(event)
   setResponseHeader(event, 'WWW-Authenticate', 'Bearer')
 
   if (token && token.length < 8) {

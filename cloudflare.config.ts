@@ -163,6 +163,13 @@ export default defineConfig(({ isPreview, mode }) => {
       },
       env: {
         ...runtimeVarBindings,
+        API_LIMIT: bindings.rateLimit({ namespace: '631721', simple: { limit: 240, period: 60 } }),
+        AUTH_FAILURES: bindings.rateLimit({
+          namespace: '631722',
+          simple: { limit: 8, period: 60 },
+        }),
+        CINDY_LIMIT: bindings.rateLimit({ namespace: '631723', simple: { limit: 20, period: 60 } }),
+        NOTICE_LIMIT: bindings.rateLimit({ namespace: '631724', simple: { limit: 1, period: 60 } }),
         ASSETS: bindings.assets(),
         AI: bindings.ai({ dev: { remote: true } }),
         ANALYTICS_SQL: bindings.analyticsSql({ dev: { remote: true } }),

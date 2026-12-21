@@ -11,6 +11,7 @@
       }
     },
     "header": {
+      "api_warning": "API-Anfragen nach zu vielen Zugriffen oder Anmeldefehlern begrenzt",
       "select_language": "Sprache auswählen",
       "toggle_menu_aria_label": "Menü ein- oder ausblenden"
     },

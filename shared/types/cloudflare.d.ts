@@ -1,6 +1,7 @@
 declare module 'nitro/h3' {
   interface H3EventContext {
-    authMethod?: import('./auth').AuthMethod
+    authMethod?: import('./auth').AuthMethod | 'cindy'
+    cindyRequest?: { id: string; command: unknown }
     userID?: string
     userEmail?: string
     link?: import('../schemas/link').Link
@@ -14,7 +15,8 @@ declare module 'nitro/h3' {
 
 declare module 'h3' {
   interface H3EventContext {
-    authMethod?: import('./auth').AuthMethod
+    authMethod?: import('./auth').AuthMethod | 'cindy'
+    cindyRequest?: { id: string; command: unknown }
     userID?: string
     userEmail?: string
     link?: import('../schemas/link').Link
@@ -31,6 +33,7 @@ declare global {
     interface Env {
       // New SINK_* runtime variables
       SINK_SITE_TOKEN?: string
+      SINK_CINDY_PUBLIC_KEY?: string
       SINK_OUTBOUND_TRUSTED_ORIGINS?: string
       SINK_CF_ACCESS_TEAM_DOMAIN?: string
       SINK_CF_ACCESS_AUD?: string

@@ -62,9 +62,6 @@ export function HomeLayout({ children }: { children: ReactNode }) {
           >
             {t('layouts.links.documentation')}
           </a>
-          <a className="campus-text-link" href="/_docs/scalar">
-            {t('layouts.links.api_reference')}
-          </a>
           <a
             className="campus-text-link"
             href="https://github.com/miantiao-me/Sink"

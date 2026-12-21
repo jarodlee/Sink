@@ -11,6 +11,7 @@
       }
     },
     "header": {
+      "api_warning": "과도한 요청 또는 인증 실패로 API 요청이 제한되었습니다",
       "select_language": "언어 선택",
       "toggle_menu_aria_label": "메뉴 전환"
     },
