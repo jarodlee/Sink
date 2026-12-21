@@ -1,5 +1,15 @@
 {
   "home": {
+    "campus": {
+      "first": "Short links for",
+      "second": "campus life",
+      "detail": "Share class materials, school notices and event sign-ups in a group chat or on a poster.",
+      "manage": "Manage links",
+      "qr": "Create QR code",
+      "note": "Paste a URL to preview and download. Your browser creates the code without uploading the URL.",
+      "address": "Web address",
+      "invalid": "Enter a shorter HTTP or HTTPS URL without login details."
+    },
     "hero": {
       "github_repo": "GitHub Repo"
     },

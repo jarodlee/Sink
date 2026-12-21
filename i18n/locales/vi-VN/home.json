@@ -1,5 +1,15 @@
 {
   "home": {
+    "campus": {
+      "first": "Liên kết ngắn",
+      "second": "cho trường học",
+      "detail": "Chia sẻ bài học, thông báo và đăng ký sự kiện trong nhóm trò chuyện hoặc trên áp phích.",
+      "manage": "Quản lý liên kết",
+      "qr": "Tạo mã QR",
+      "note": "Dán URL để xem trước và tải mã. Địa chỉ chỉ được xử lý trong trình duyệt.",
+      "address": "Địa chỉ web",
+      "invalid": "Nhập URL HTTP hoặc HTTPS ngắn hơn, không chứa thông tin đăng nhập."
+    },
     "hero": {
       "github_repo": "Kho GitHub"
     },

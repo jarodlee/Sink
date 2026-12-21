@@ -1,5 +1,15 @@
 {
   "home": {
+    "campus": {
+      "first": "一條短網址，",
+      "second": "連結校園",
+      "detail": "用短網址分享課堂教材，\n把活動報名 QR Code 印在海報上。",
+      "manage": "管理短網址",
+      "qr": "產生 QR Code",
+      "note": "貼上網址即可預覽和下載。QR Code 在本機產生，網址不會上傳。",
+      "address": "網頁網址",
+      "invalid": "請輸入較短且完整的 HTTP 或 HTTPS 網址，不含登入資訊。"
+    },
     "hero": {
       "github_repo": "GitHub 倉庫"
     },

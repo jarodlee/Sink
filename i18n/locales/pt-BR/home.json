@@ -1,5 +1,15 @@
 {
   "home": {
+    "campus": {
+      "first": "Links curtos para",
+      "second": "a vida escolar",
+      "detail": "Compartilhe materiais, avisos e inscrições no grupo de mensagens ou em um cartaz.",
+      "manage": "Gerenciar links",
+      "qr": "Criar código QR",
+      "note": "Cole a URL para visualizar e baixar o código. O endereço fica no navegador.",
+      "address": "Endereço da web",
+      "invalid": "Insira uma URL HTTP ou HTTPS mais curta sem credenciais."
+    },
     "hero": {
       "github_repo": "Repositório GitHub"
     },

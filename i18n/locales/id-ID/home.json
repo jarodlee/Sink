@@ -1,5 +1,15 @@
 {
   "home": {
+    "campus": {
+      "first": "Tautan pendek",
+      "second": "untuk sekolah",
+      "detail": "Bagikan materi kelas, pengumuman dan pendaftaran acara di grup obrolan atau poster.",
+      "manage": "Kelola tautan",
+      "qr": "Buat kode QR",
+      "note": "Tempel URL untuk melihat dan mengunduh kode. URL tetap di peramban Anda.",
+      "address": "Alamat web",
+      "invalid": "Masukkan URL HTTP atau HTTPS yang lebih pendek tanpa data masuk."
+    },
     "hero": {
       "github_repo": "Repositori GitHub"
     },

@@ -1,11 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useEffect } from 'react'
 
-import { HomeCta } from '@/components/home/Cta'
-import { HomeFeatures } from '@/components/home/Features'
 import { HomeHero } from '@/components/home/Hero'
-import { HomeStats } from '@/components/home/Stats'
-import { HomeTestimonials } from '@/components/home/Testimonials'
 import { HomeLayout } from '@/components/HomeLayout'
 import { useRuntimeConfigStore } from '@/stores/useRuntimeConfigStore'
 
@@ -25,13 +21,7 @@ function HomePage() {
 
   return (
     <HomeLayout>
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-12 px-4 py-10 sm:px-6 md:gap-16 md:py-14">
-        <HomeHero />
-        <HomeStats />
-        <HomeFeatures />
-        <HomeTestimonials />
-        <HomeCta />
-      </div>
+      <HomeHero />
     </HomeLayout>
   )
 }

@@ -1,5 +1,15 @@
 {
   "home": {
+    "campus": {
+      "first": "Des liens courts",
+      "second": "pour l’école",
+      "detail": "Partagez des cours, des annonces et des inscriptions dans un groupe ou sur une affiche.",
+      "manage": "Gérer les liens",
+      "qr": "Créer un QR code",
+      "note": "Collez une URL pour prévisualiser et télécharger le code. L’adresse reste dans votre navigateur.",
+      "address": "Adresse web",
+      "invalid": "Utilisez une adresse HTTP ou HTTPS plus courte et sans identifiants."
+    },
     "hero": {
       "github_repo": "Dépôt GitHub"
     },

@@ -1,5 +1,15 @@
 {
   "home": {
+    "campus": {
+      "first": "Kurze Links für",
+      "second": "den Schulalltag",
+      "detail": "Teile Unterrichtsmaterial, Mitteilungen und Anmeldungen im Gruppenchat oder auf einem Plakat.",
+      "manage": "Links verwalten",
+      "qr": "QR-Code erstellen",
+      "note": "URL einfügen, Vorschau ansehen und herunterladen. Die URL bleibt im Browser.",
+      "address": "Webadresse",
+      "invalid": "Gib eine kürzere HTTP- oder HTTPS-URL ohne Anmeldedaten ein."
+    },
     "hero": {
       "github_repo": "GitHub-Repository"
     },

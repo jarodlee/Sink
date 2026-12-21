@@ -1,57 +1,110 @@
-import { SiGithub } from '@icons-pack/react-simple-icons'
 import { Link } from '@tanstack/react-router'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, QrCode } from 'lucide-react'
+import { lazy, Suspense, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { APP_CONFIG } from '#shared/config/app'
-import heroUrl from '@/assets/images/hero.svg?url'
-import { Button } from '@/components/ui/button'
+import { ResponsiveModal } from '@/components/ResponsiveModal'
+import { Input } from '@/components/ui/input'
+
+import { Landscape } from './Landscape'
+
+const QR = lazy(async () => ({
+  default: (await import('@/components/dashboard/links/QRCode')).LinkQRCode,
+}))
+
+function parseAddress(text: string) {
+  try {
+    return new URL(text)
+  } catch {
+    return null
+  }
+}
+
+function LocalQR() {
+  const { t } = useTranslation()
+  const [value, setValue] = useState('')
+  const text = value.trim()
+  const url = parseAddress(text)
+  const valid =
+    url &&
+    ['http:', 'https:'].includes(url.protocol) &&
+    !url.username &&
+    !url.password &&
+    url.href.length <= 1000
+  return (
+    <div className="grid gap-4 px-1 py-2">
+      <Input
+        type="url"
+        inputMode="url"
+        autoComplete="off"
+        spellCheck={false}
+        placeholder="https://example.com"
+        aria-label={t('home.campus.address')}
+        aria-invalid={Boolean(text && !valid)}
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+      />
+      {text && !valid && (
+        <p role="alert" className="text-sm text-destructive">
+          {t('home.campus.invalid')}
+        </p>
+      )}
+      {valid && (
+        <Suspense
+          fallback={
+            <QrCode aria-hidden="true" className="mx-auto size-12 motion-safe:animate-pulse" />
+          }
+        >
+          <QR key={url.href} data={url.href} downloadName="aLink-QR" />
+        </Suspense>
+      )}
+    </div>
+  )
+}
 
 export function HomeHero() {
   const { t } = useTranslation()
-
+  const [open, setOpen] = useState(false)
   return (
-    <section className="flex flex-col items-center gap-10 py-4 lg:flex-row lg:justify-between lg:py-8">
-      <div className="flex max-w-lg flex-col items-center text-center lg:items-start lg:text-left">
-        <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl">
-          {APP_CONFIG.title}
-        </h1>
-        <p className="mt-4 text-base text-pretty text-muted-foreground sm:text-lg">
-          {APP_CONFIG.description}
+    <section className="campus-hero">
+      <div className="campus-copy">
+        <p className="campus-label" aria-hidden="true">
+          <span />
+          CAMPUS LINKS
+          <span />
         </p>
-
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
-          <Button nativeButton={false} render={<Link to="/dashboard/links" />}>
-            <span>{t('dashboard.title')}</span>
-            <ArrowRight aria-hidden="true" className="size-4" />
-          </Button>
-          <Button
-            variant="outline"
-            nativeButton={false}
-            render={
-              <a
-                href={APP_CONFIG.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={t('layouts.footer.social.github')}
-                aria-label={t('home.hero.github_repo')}
-              />
+        <h1>
+          {t('home.campus.first')}{' '}
+          <span>
+            {t('home.campus.second')}
+            <svg aria-hidden="true" viewBox="0 0 300 18" preserveAspectRatio="none">
+              <path d="M3 12Q136 -6 295 9Q301 11 296 14Q152 6 5 17Z" fill="currentColor" />
+            </svg>
+          </span>
+        </h1>
+        <p className="campus-description">{t('home.campus.detail')}</p>
+        <div className="campus-actions">
+          <Link className="campus-action" to="/dashboard/links">
+            {t('home.campus.manage')}
+            <ArrowRight aria-hidden="true" size={19} />
+          </Link>
+          <ResponsiveModal
+            open={open}
+            onOpenChange={setOpen}
+            title={t('home.campus.qr')}
+            description={t('home.campus.note')}
+            trigger={
+              <button type="button" className="campus-action campus-qr">
+                <QrCode aria-hidden="true" size={19} />
+                {t('home.campus.qr')}
+              </button>
             }
           >
-            <SiGithub aria-hidden="true" className="size-4" />
-            <span>{t('home.hero.github_repo')}</span>
-          </Button>
+            {open && <LocalQR />}
+          </ResponsiveModal>
         </div>
       </div>
-
-      <img
-        src={heroUrl}
-        width={420}
-        height={420}
-        fetchPriority="high"
-        className="hidden aspect-square w-80 max-w-full shrink-0 bg-transparent md:block lg:w-[400px]"
-        alt="Link sharing illustration"
-      />
+      <Landscape />
     </section>
   )
 }

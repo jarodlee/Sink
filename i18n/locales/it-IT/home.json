@@ -1,5 +1,15 @@
 {
   "home": {
+    "campus": {
+      "first": "Link brevi per",
+      "second": "la scuola",
+      "detail": "Condividi lezioni, avvisi e iscrizioni nella chat di gruppo o su un manifesto.",
+      "manage": "Gestisci link",
+      "qr": "Crea codice QR",
+      "note": "Incolla un URL per vedere e scaricare il codice. L’indirizzo resta nel browser.",
+      "address": "Indirizzo web",
+      "invalid": "Inserisci un URL HTTP o HTTPS più breve senza credenziali."
+    },
     "hero": {
       "github_repo": "Repository GitHub"
     },

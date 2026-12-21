@@ -8,9 +8,10 @@ import { Button } from '@/components/ui/button'
 export interface LinkQRCodeProps {
   data: string
   image?: string
+  downloadName?: string
 }
 
-export function LinkQRCode({ data, image = '' }: LinkQRCodeProps) {
+export function LinkQRCode({ data, image = '', downloadName }: LinkQRCodeProps) {
   const { t } = useTranslation()
   const [color, setColor] = useState('#000000')
   const containerRef = useRef<HTMLDivElement | null>(null)
@@ -93,7 +94,7 @@ export function LinkQRCode({ data, image = '' }: LinkQRCodeProps) {
     // qr-code-styling 1.9.2 reuses the PNG canvas from the first export, so instantiate fresh for download.
     void new QRCodeStyling(qrCode._options).download({
       extension: 'png',
-      name: `qr_${slug}`,
+      name: downloadName ?? `qr_${slug}`,
     })
   }
 

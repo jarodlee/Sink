@@ -1,0 +1,308 @@
+.campus {
+  --background: #fbfaf2;
+  --foreground: #162f36;
+  --primary: #086858;
+  --primary-foreground: #fff;
+  --muted-foreground: #485f62;
+  --accent: #deeee4;
+  --accent-foreground: #0c544b;
+  --ring: #137d74;
+  --border: #b4ccc1;
+  color: var(--foreground);
+  background: linear-gradient(#faf9f0 15%, #f6f8ee 50%, #d7eee9);
+}
+.dark .campus {
+  --background: #102833;
+  --foreground: #f2f5e9;
+  --primary: #83e1c0;
+  --primary-foreground: #102833;
+  --muted-foreground: #bad4d3;
+  --accent: #214654;
+  --accent-foreground: #caf3df;
+  --ring: #8bdfc4;
+  --border: #50777e;
+  background: linear-gradient(#0a1f2e, #15364a 64%, #406275);
+}
+.campus-bar {
+  width: min(90%, 1240px);
+  margin-inline: auto;
+  min-height: clamp(70px, 9svh, 96px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+footer.campus-bar {
+  min-height: 54px;
+  width: 100%;
+  padding-inline: max(5%, (100% - 1240px) / 2);
+  background: var(--background);
+  color: var(--muted-foreground);
+}
+.campus-text-link {
+  align-items: center;
+  gap: 0.2rem;
+  font-weight: 500;
+  transition: color 0.18s;
+}
+header .campus-text-link {
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+footer a.campus-text-link {
+  align-items: center;
+  vertical-align: middle;
+}
+footer a.campus-text-link svg {
+  display: inline;
+}
+.campus-text-link:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+.campus-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+}
+.campus-copy {
+  text-align: center;
+  padding: clamp(22px, 3.5svh, 72px) 20px 0;
+  margin-block: auto;
+  max-width: 100%;
+}
+.campus-label {
+  font: 600 11px/1.5 var(--font-mono);
+  letter-spacing: 0.24em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--primary);
+}
+.campus-label span {
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+.campus h1 {
+  font-family: Georgia, 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif;
+  font-size: clamp(48px, min(6.1vw, 9.3svh), 92px);
+  font-weight: 700;
+  line-height: 1.21;
+  letter-spacing: -0.046em;
+  margin: 20px auto 0;
+  text-wrap: balance;
+}
+.campus h1 span {
+  display: inline-block;
+  position: relative;
+  color: var(--primary);
+}
+.campus h1 svg {
+  width: 102%;
+  height: 0.22em;
+  position: absolute;
+  bottom: -0.08em;
+  left: 0;
+  color: #efb74e;
+  z-index: -1;
+}
+.campus-description {
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.85;
+  max-width: 54ch;
+  margin: 28px auto 0;
+  color: var(--muted-foreground);
+  text-wrap: balance;
+}
+:lang(zh) .campus-description {
+  max-width: 36em;
+}
+.campus-actions {
+  margin: 30px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+.campus-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: 1px solid transparent;
+  border-radius: 100px;
+  padding: 0 26px;
+  min-height: 52px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+  transition:
+    transform 0.22s ease-out,
+    box-shadow 0.22s,
+    background 0.22s;
+}
+.campus-qr {
+  background: var(--background);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+.campus-action:focus-visible,
+.campus a:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  .campus-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px #103e3924;
+  }
+  .campus-qr:hover {
+    background: var(--accent);
+  }
+}
+.campus-action:active {
+  transform: translateY(1px);
+}
+.campus-land {
+  position: relative;
+  z-index: -1;
+  overflow: hidden;
+  width: 100%;
+  height: max(270px, 27.5vw);
+  margin-top: 26px;
+}
+.campus-land svg {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 100%;
+  width: auto;
+}
+.dark .daylight {
+  filter: brightness(0.64) saturate(0.86) hue-rotate(22deg);
+}
+.campus-land .night {
+  display: none;
+}
+.dark .campus-land .night {
+  display: block;
+}
+.dark .campus-land .day {
+  display: none;
+}
+@media (min-width: 761px) and (max-aspect-ratio: 4/3) {
+  .campus-land {
+    height: max(32svh, 27.5vw);
+  }
+}
+@media (min-width: 761px) and (min-aspect-ratio: 5/3) {
+  .campus-copy {
+    padding-top: 14px;
+  }
+  .campus h1 {
+    margin-top: 12px;
+  }
+  .campus-description {
+    margin-top: 20px;
+  }
+  .campus-actions {
+    margin-top: 20px;
+  }
+  .campus-land {
+    margin-top: 15px;
+  }
+}
+@media (max-width: 760px) {
+  .campus-copy {
+    padding-top: clamp(32px, 7svh, 62px);
+  }
+  .campus h1 {
+    font-size: clamp(36px, 10.7vw, 66px);
+    line-height: 1.32;
+  }
+  .campus h1 span {
+    display: block;
+    width: fit-content;
+    margin: auto;
+  }
+  :lang(zh) .campus h1 {
+    font-size: clamp(47px, 13vw, 68px);
+    letter-spacing: 0;
+  }
+  :lang(zh) .campus h1 span {
+    margin-top: 0.06em;
+  }
+  .campus-description {
+    font-size: 15px;
+    margin-top: 22px;
+    max-width: 34ch;
+  }
+  :lang(zh) .campus-description {
+    max-width: 18em;
+    white-space: pre-line;
+  }
+  .campus-actions {
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .campus-action {
+    min-height: 48px;
+    padding-inline: 18px;
+    font-size: 15px;
+    gap: 8px;
+  }
+  .campus-land {
+    height: clamp(235px, 33svh, 314px);
+    margin-top: 12px;
+  }
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  .campus-copy {
+    padding-top: 16px;
+  }
+  .campus-description {
+    margin-top: 16px;
+  }
+  .campus-actions {
+    margin-top: 16px;
+  }
+  .campus-land {
+    height: max(210px, 27.5vw);
+  }
+}
+@media (max-width: 370px) {
+  .campus-action {
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+  .campus-copy {
+    padding-inline: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .campus-flight {
+    animation: glide 7s ease-in-out infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+  @keyframes glide {
+    50% {
+      transform: translate(5px, -7px) rotate(3deg);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campus-action {
+    transition: none;
+    transform: none !important;
+  }
+}
