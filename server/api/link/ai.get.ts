@@ -74,10 +74,10 @@ export default defineHandler(async (event) => {
     { role: 'user', content: 'https://github.com/nuxt/' },
     { role: 'assistant', content: '{"slug": "nuxt"}' },
 
-    { role: 'user', content: 'https://sink.cool/' },
-    { role: 'assistant', content: '{"slug": "sink-cool"}' },
+    { role: 'user', content: 'https://lxj.ai/' },
+    { role: 'assistant', content: '{"slug": "lxj-ai"}' },
 
-    { role: 'user', content: 'https://github.com/miantiao-me/sink' },
+    { role: 'user', content: 'https://github.com/jarodlee/sink' },
     { role: 'assistant', content: '{"slug": "sink"}' },
 
     { role: 'user', content: url },

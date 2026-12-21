@@ -1,7 +1,7 @@
-import { SiGithub, SiTelegram, SiX } from '@icons-pack/react-simple-icons'
+import { SiGithub, SiMastodon, SiTelegram, SiX } from '@icons-pack/react-simple-icons'
 import NumberFlow from '@number-flow/react'
 import { Link } from '@tanstack/react-router'
-import { ExternalLink, Menu, Star } from 'lucide-react'
+import { ExternalLink, Mail, Menu, Rss, Star } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -237,11 +237,41 @@ export function HomeLayout({ children }: { children: ReactNode }) {
             </span>
             <span className="text-sm font-semibold tracking-tight">{APP_CONFIG.title}</span>
           </Link>
-
+          <a
+            href={APP_CONFIG.publisher}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-muted-foreground hover:underline"
+          >
+            © aqde.net
+          </a>
           <nav
             aria-label={t('layouts.links.resources_aria_label')}
             className="flex flex-wrap justify-center gap-1"
           >
+            {[
+              { href: `mailto:${APP_CONFIG.email}`, label: 'Email', Icon: Mail },
+              { href: APP_CONFIG.blog, label: 'Blog', Icon: Rss },
+              { href: APP_CONFIG.mastodon, label: 'Mastodon', Icon: SiMastodon },
+            ].map(({ href, label, Icon }) => (
+              <Button
+                key={label}
+                variant="ghost"
+                size="icon"
+                nativeButton={false}
+                render={
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={label}
+                    aria-label={label}
+                  />
+                }
+              >
+                <Icon aria-hidden="true" />
+              </Button>
+            ))}
             {APP_CONFIG.twitter ? (
               <Button
                 variant="ghost"

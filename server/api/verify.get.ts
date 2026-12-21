@@ -41,8 +41,8 @@ export default defineHandler((event) => {
   const { cfAccessTeamDomain, cfAccessAud, disableOg, redirectWithQuery } = getRuntimeConfig(event)
 
   return {
-    name: 'Sink',
-    url: 'https://sink.cool',
+    name: 'aLink',
+    url: 'https://lxj.ai',
     authMethod,
     userID,
     userEmail,

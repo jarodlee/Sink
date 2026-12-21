@@ -1,4 +1,4 @@
-import { SiGithub, SiX } from '@icons-pack/react-simple-icons'
+import { SiGithub } from '@icons-pack/react-simple-icons'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -13,18 +13,6 @@ export function HomeHero() {
   return (
     <section className="flex flex-col items-center gap-10 py-4 lg:flex-row lg:justify-between lg:py-8">
       <div className="flex max-w-lg flex-col items-center text-center lg:items-start lg:text-left">
-        <a
-          href={APP_CONFIG.twitter}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={t('home.twitter.follow')}
-          className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border bg-card px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-        >
-          <SiX aria-hidden="true" className="size-3 text-foreground" />
-          <span>{t('home.twitter.follow')}</span>
-          <ArrowRight aria-hidden="true" className="size-3" />
-        </a>
-
         <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl">
           {APP_CONFIG.title}
         </h1>

@@ -9,8 +9,8 @@ describe('/api/verify', () => {
 
     const data = (await response.json()) as VerifyResponse
     expect(data).toMatchObject({
-      name: 'Sink',
-      url: 'https://sink.cool',
+      name: 'aLink',
+      url: 'https://lxj.ai',
       authMethod: 'site-token',
       userID: 'root',
       userEmail: 'root@localhost',

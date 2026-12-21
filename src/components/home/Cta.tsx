@@ -25,7 +25,7 @@ export function HomeCta() {
               nativeButton={false}
               render={
                 <a
-                  href={`${APP_CONFIG.documentation}/guide/getting-started`}
+                  href={`${APP_CONFIG.github}/blob/master/docs/content/docs/deployment/workers.zh-CN.mdx`}
                   target="_blank"
                   rel="noopener noreferrer"
                   title={t('home.cta.button')}
