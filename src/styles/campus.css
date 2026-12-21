@@ -1,3 +1,10 @@
+@font-face {
+  font-family: 'ZCOOL KuaiLe';
+  src: url('/fonts/zcool-kuaile-title.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
 .campus {
   --background: #fbfaf2;
   --foreground: #162f36;
@@ -97,6 +104,14 @@ footer a.campus-text-link svg {
   letter-spacing: -0.046em;
   margin: 20px auto 0;
   text-wrap: balance;
+}
+.campus h1:lang(zh-CN) {
+  font-family: 'ZCOOL KuaiLe', 'Yuanti SC', 'PingFang SC', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.campus h1:lang(zh-TW) {
+  font-family: 'Yuanti TC', 'PingFang TC', sans-serif;
 }
 .campus h1 span {
   display: inline-block;

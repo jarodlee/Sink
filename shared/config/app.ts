@@ -4,7 +4,7 @@ export const APP_CONFIG = {
   github: 'https://github.com/miantiao-me/Sink',
   coffee: 'https://sink.cool/coffee',
   description: '校园短链与二维码工具，方便分享教学资料、校务通知和活动报名页。',
-  image: 'https://lxj.ai/campus.png',
+  image: 'https://lxj.ai/campus.png?v=2',
   previewTTL: 300, // 5 minutes
   slugRegex: /^[a-z0-9]+(?:-[a-z0-9]+)*$/i,
   reserveSlug: ['dashboard'] as const,
