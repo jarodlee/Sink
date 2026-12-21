@@ -14,8 +14,20 @@ import {
 
 export const db = drizzle(env.DB)
 
+// Release Worker response streams even when an assertion only reads the HTTP status.
+const responses = new Set<Response>()
+export async function releaseResponses() {
+  const pending = Array.from(responses)
+  responses.clear()
+  await Promise.all(
+    pending.map((response) => {
+      if (!response.bodyUsed && !response.body?.locked) return response.body?.cancel()
+    }),
+  )
+}
+
 // A test case represents one API client in the shared Worker.
-function send(request: Request) {
+async function send(request: Request) {
   if (
     new URL(request.url).pathname.startsWith('/api/') &&
     !request.headers.has('CF-Connecting-IP')
@@ -25,7 +37,9 @@ function send(request: Request) {
       encodeURIComponent(expect.getState().currentTestName || 'test'),
     )
   }
-  return getWorker().fetch(request)
+  const response = await getWorker().fetch(request)
+  responses.add(response)
+  return response
 }
 
 interface TestWorkerEntrypoint {

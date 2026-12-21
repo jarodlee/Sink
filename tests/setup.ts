@@ -1,6 +1,10 @@
 import { applyD1Migrations } from 'cloudflare:test'
 import { env } from 'cloudflare:workers'
 
+import { releaseResponses } from './utils'
+
+afterEach(releaseResponses)
+
 beforeAll(async () => {
   // Analytics SQL only runs remotely. Exercise the Worker path without querying a real account.
   env.ANALYTICS_SQL = {
