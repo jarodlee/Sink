@@ -22,6 +22,7 @@
     "fmt:check": "vp -C . fmt --check",
     "types:check": "vp -C . check",
     "lint-staged": "lint-staged",
+    "secrets:staged": "node scripts/check-secrets.mjs",
     "locales:check": "node scripts/check-locales.js",
     "build:map": "node scripts/build-map.js",
     "build:testimonials": "node scripts/build-testimonials.js",
@@ -108,7 +109,7 @@
     "world-atlas": "^2.0.2"
   },
   "simple-git-hooks": {
-    "pre-commit": "pnpm lint-staged"
+    "pre-commit": "pnpm lint-staged && pnpm secrets:staged"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,mjs,cjs,json,css}": [

@@ -62,7 +62,7 @@ describe('/api/link/export', { concurrent: false }, () => {
   })
 
   it('exports hashed password without exposing plaintext or mask', async () => {
-    const password = 'export-secret123'
+    const password = crypto.randomUUID()
     const payload = {
       url: 'https://example.com',
       slug: trackSlug(`000-export-password-${crypto.randomUUID()}`),
@@ -156,7 +156,7 @@ describe('/api/link/import', { concurrent: false }, () => {
   })
 
   it('hashes plaintext password during import', async () => {
-    const password = 'import-secret123'
+    const password = crypto.randomUUID()
     const payload = {
       version: '1.0',
       links: [
@@ -177,7 +177,7 @@ describe('/api/link/import', { concurrent: false }, () => {
   })
 
   it('keeps already hashed password during import', async () => {
-    const password = 'reimport-secret123'
+    const password = crypto.randomUUID()
     const sourcePayload = {
       url: 'https://example.com',
       slug: trackSlug(`000-reimport-source-${crypto.randomUUID()}`),

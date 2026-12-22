@@ -1,0 +1,10 @@
+title = "Sink secret checks"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "sink-credential"
+description = "Literal Sink or Cloudflare credential"
+regex = '''(?i)\b(?:(?:sink|nuxt)_(?:site_token|webhook_secret|cf_api_token)|cloudflare_api_(?:token|key))["']?[ \t]*[:=][ \t]*["']?([a-z0-9_./+=-]{20,})'''
+secretGroup = 1

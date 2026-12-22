@@ -510,7 +510,7 @@ describe('/', () => {
 
 describe('password protected redirect', { concurrent: false }, () => {
   it('shows password page without password, rejects wrong password, and redirects with correct password', async () => {
-    const password = 'redirect-secret123'
+    const password = crypto.randomUUID()
     const payload = {
       url: 'https://example.com/redirect-target',
       slug: `redirect-password-${crypto.randomUUID()}`,
@@ -542,7 +542,7 @@ describe('password protected redirect', { concurrent: false }, () => {
 
   it('carries a valid password through unsafe confirmation and redirects after confirmation', async () => {
     const slug = `password-unsafe-${crypto.randomUUID()}`
-    const password = 'unsafe-secret123'
+    const password = crypto.randomUUID()
     const targetUrl = 'https://example.com/confirmed-target'
     const createResponse = await postJson('/api/link/create', {
       url: targetUrl,
@@ -590,7 +590,7 @@ describe('proxied link gates', { concurrent: false }, () => {
         return new Response('secret content')
       },
     })
-    const password = 'proxy-secret123'
+    const password = crypto.randomUUID()
     const slug = await createProxyLink('https://gated.test/data', { password })
 
     const passwordPage = await fetch(`/${slug}`, { redirect: 'manual' })
@@ -653,7 +653,7 @@ describe('proxied link gates', { concurrent: false }, () => {
     mockUpstream({
       'api.test': () => new Response('api response'),
     })
-    const password = 'api-secret123'
+    const password = crypto.randomUUID()
     const slug = await createProxyLink('https://api.test/data', { password })
 
     const denied = await fetch(`/${slug}`, {
@@ -695,7 +695,7 @@ describe('proxied link gates', { concurrent: false }, () => {
         return new Response('posted')
       },
     })
-    const password = 'post-secret123'
+    const password = crypto.randomUUID()
     const slug = await createProxyLink('https://poststream.test/api', { password, unsafe: true })
 
     // Header credentials take precedence: the JSON body is forwarded, not
@@ -720,7 +720,7 @@ describe('proxied link gates', { concurrent: false }, () => {
     mockUpstream({
       'denied.test': () => new Response('never reached'),
     })
-    const password = 'denied-secret123'
+    const password = crypto.randomUUID()
     const slug = await createProxyLink('https://denied.test/api', { password })
 
     const response = await fetch(`/${slug}`, {

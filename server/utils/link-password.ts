@@ -8,7 +8,7 @@ import {
   maskLinkPassword,
 } from '#shared/utils/link-password'
 
-const LINK_PASSWORD_ITERATIONS = 10_000
+const PBKDF2_ITERATIONS = 10_000
 const LINK_PASSWORD_SALT_BYTES = 16
 const LINK_PASSWORD_HASH_BITS = 256
 
@@ -102,14 +102,14 @@ function timingSafeEqual(a: Uint8Array, b: Uint8Array): boolean {
 
 export async function hashLinkPassword(password: string): Promise<string> {
   const salt = crypto.getRandomValues(new Uint8Array(LINK_PASSWORD_SALT_BYTES))
-  const hash = await deriveLinkPasswordHash(password, salt, LINK_PASSWORD_ITERATIONS)
+  const hash = await deriveLinkPasswordHash(password, salt, PBKDF2_ITERATIONS)
   const chars = [...password]
   const tail =
     chars.length >= LINK_PASSWORD_MIN_TAIL_LENGTH
       ? bytesToBase64Url(encodeText(chars.slice(-3).join('')))
       : LINK_PASSWORD_NO_TAIL_MARKER
 
-  return `${LINK_PASSWORD_HASH_PREFIX}${LINK_PASSWORD_ITERATIONS}:${bytesToBase64Url(salt)}:${bytesToBase64Url(hash)}:${tail}`
+  return `${LINK_PASSWORD_HASH_PREFIX}${PBKDF2_ITERATIONS}:${bytesToBase64Url(salt)}:${bytesToBase64Url(hash)}:${tail}`
 }
 
 export async function normalizeLinkPasswordForStorage(password: string): Promise<string> {

@@ -296,11 +296,15 @@ Returns `text/csv` with `slug`, `url`, `viewer`, `views`, and `referer` columns.
 
 ## cURL Examples
 
+Replace `https://your-domain` with your trusted Sink origin before running these examples.
+Load `SINK_SITE_TOKEN` from your secret manager into the environment. The header is read
+from standard input so the token does not appear in curl's process arguments.
+
 Create link:
 
 ```bash
-curl -X POST https://your-domain/api/link/create \
-  -H "Authorization: Bearer YOUR_TOKEN" \
+printf 'Authorization: Bearer %s\n' "${SINK_SITE_TOKEN:?}" | \
+  curl -X POST https://your-domain/api/link/create -H @- \
   -H "Content-Type: application/json" \
   -d '{"url": "https://github.com/example"}'
 ```
@@ -308,15 +312,15 @@ curl -X POST https://your-domain/api/link/create \
 List links:
 
 ```bash
-curl https://your-domain/api/link/list \
-  -H "Authorization: Bearer YOUR_TOKEN"
+printf 'Authorization: Bearer %s\n' "${SINK_SITE_TOKEN:?}" | \
+  curl https://your-domain/api/link/list -H @-
 ```
 
 Delete link:
 
 ```bash
-curl -X POST https://your-domain/api/link/delete \
-  -H "Authorization: Bearer YOUR_TOKEN" \
+printf 'Authorization: Bearer %s\n' "${SINK_SITE_TOKEN:?}" | \
+  curl -X POST https://your-domain/api/link/delete -H @- \
   -H "Content-Type: application/json" \
   -d '{"slug": "my-slug"}'
 ```

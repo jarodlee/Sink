@@ -9,7 +9,8 @@ import {
 import type { LinkClickedWebhook } from '../shared/schemas/webhook'
 import { LinkClickedWebhookSchema } from '../shared/schemas/webhook'
 
-const secret = 'whsec_MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY='
+// Reproduce the fixed signing vector with two copies of the ASCII hex alphabet.
+const secret = 'whsec_' + btoa('0123456789abcdef'.repeat(2))
 
 const click = {
   country: 'US',

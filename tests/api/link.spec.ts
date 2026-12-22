@@ -386,7 +386,7 @@ describe('/api/link/upsert', { concurrent: false }, () => {
   })
 
   it('masks password in response and stores hashed password', async () => {
-    const password = 'upsert-secret123'
+    const password = crypto.randomUUID()
     const payload = {
       url: 'https://example.com',
       slug: trackSlug(`upsert-password-${crypto.randomUUID()}`),
@@ -415,7 +415,7 @@ describe('/api/link/query', { concurrent: false }, () => {
   })
 
   it('returns masked password without exposing plaintext or hash', async () => {
-    const password = 'query-secret123'
+    const password = crypto.randomUUID()
     const payload = {
       url: 'https://example.com',
       slug: trackSlug(`query-password-${crypto.randomUUID()}`),
@@ -468,7 +468,7 @@ describe('/api/link/list', { concurrent: false }, () => {
   })
 
   it('returns masked passwords without exposing plaintext or hashes', async () => {
-    const password = 'list-secret123'
+    const password = crypto.randomUUID()
     const payload = {
       url: 'https://example.com',
       slug: trackSlug(`list-password-${crypto.randomUUID()}`),

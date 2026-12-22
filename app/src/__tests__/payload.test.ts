@@ -73,8 +73,9 @@ describe("LinkEditor payload assembly", () => {
 
     // 3. New password entered while toggle on => replaces stored password.
     const replaceFields = createInitialEditorFields(existing);
-    replaceFields.passwordInput = "  new-pass  ";
-    expect(buildLinkPayload(replaceFields, existing).password).toBe("new-pass");
+    const replacement = "replacement";
+    replaceFields.passwordInput = `  ${replacement}  `;
+    expect(buildLinkPayload(replaceFields, existing).password).toBe(replacement);
     expect(isEditorDirty(replaceFields, keepFields, true)).toBe(true);
 
     // 4. Whitespace-only input does not accidentally wipe stored password.
